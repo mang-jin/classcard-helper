@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Classcard Helper",
+  "description": "LOL",
+  "version": "169.9",
+  "content_scripts": [
+    {
+      "matches": ["https://www.classcard.net/ClassMain/*"],
+      "js": ["inject.js"]
+    },
+    {
+      "matches": ["https://www.classcard.net/Spell/*/*/*"],
+      "js": ["index.js"]
+    },
+    {
+      "matches": ["https://www.classcard.net/set/*/*"],
+      "js": ["get_answers.js"]
+    },
+    {
+      "matches": ["https://www.classcard.net/Recall/*/*/*"],
+      "js": ["highlight_answer.js"]
+    },
+    {
+      "matches": ["https://www.classcard.net/ClassTest/*/*"],
+      "js": ["test_helper.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["memorize.js"],
+      "matches": ["https://www.classcard.net/*"]
+    }
+  ]
+}
